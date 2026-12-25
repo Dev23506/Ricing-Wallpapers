@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ricing Wallpapers — Dev23506</title>
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --surface: #13151c;
+      --surface-hover: #1a1d27;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #7c8cff;
+      --accent-soft: rgba(124, 140, 255, 0.15);
+      --live: #f43f5e;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 15% -10%, rgba(124, 140, 255, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 0%, rgba(244, 63, 94, 0.08), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    /* Sticky Frosted Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(11, 12, 16, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #7c8cff, #c084fc);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 16px;
+      color: #0b0c10;
+    }
+
+    .brand h1 {
+      font-size: 1.1rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    /* Category Pills */
+    .tabs {
+      display: inline-flex;
+      background: var(--surface);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 550;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover { color: var(--text); }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #0b0c10;
+    }
+
+    .tab-count {
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .tab-btn.active .tab-count {
+      background: rgba(0, 0, 0, 0.2);
+      color: #0b0c10;
+    }
+
+    /* Search & Sort */
+    .search-box {
+      position: relative;
+      min-width: 210px;
+      flex: 0 1 260px;
+    }
+
+    .search-box input,
+    .sort-select {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.18s ease;
+    }
+
+    .search-box input:focus,
+    .sort-select:focus {
+      border-color: var(--accent);
+    }
+
+    .sort-select {
+      width: auto;
+      cursor: pointer;
+      padding-right: 28px;
+    }
+
+    .gh-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .gh-link:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    /* Main Grid */
+    main {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      aspect-ratio: 16 / 10;
+      cursor: pointer;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .card img,
+    .card video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+      background: #0f1117;
+    }
+
+    .card:hover img,
+    .card:hover video {
+      transform: scale(1.04);
+    }
+
+    .card-badges {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      background: rgba(11, 12, 16, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text);
+      letter-spacing: 0.02em;
+    }
+
+    .badge.live {
+      background: rgba(244, 63, 94, 0.85);
+      border-color: rgba(255, 255, 255, 0.2);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fff;
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .card-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 36px 14px 12px;
+      background: linear-gradient(to top, rgba(11, 12, 16, 0.94) 15%, rgba(11, 12, 16, 0.55) 65%, transparent);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .card:hover .card-overlay,
+    .card:focus-visible .card-overlay {
+      opacity: 1;
+    }
+
+    @media (hover: none) {
+      .card-overlay { opacity: 1; }
+    }
+
+    .card-meta {
+      min-width: 0;
+    }
+
+    .card-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .quick-dl {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      backdrop-filter: blur(8px);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .quick-dl:hover {
+      background: var(--accent);
+      color: #0b0c10;
+      transform: scale(1.06);
+    }
+
+    /* Empty / Loading State */
+    .status {
+      text-align: center;
+      padding: 80px 20px;
+      color: var(--muted);
+    }
+
+    .status h2 {
+      color: var(--text);
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    /* Lightbox Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 6, 9, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 1120px;
+      max-height: 92vh;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-stage {
+      position: relative;
+      background: #07080b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 300px;
+      max-height: 70vh;
+      overflow: hidden;
+    }
+
+    .modal-stage img,
+    .modal-stage video {
+      max-width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .modal-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(11, 12, 16, 0.7);
+      color: #fff;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      backdrop-filter: blur(8px);
+      transition: background 0.15s ease;
+    }
+
+    .modal-nav:hover { background: rgba(124, 140, 255, 0.9); color: #0b0c10; }
+    .modal-nav.prev { left: 14px; }
+    .modal-nav.next { right: 14px; }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(11, 12, 16, 0.75);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-close:hover { background: rgba(255, 255, 255, 0.2); }
+
+    .modal-footer {
+      padding: 18px 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .modal-info h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .modal-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .modal-specs span {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-hover);
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover { background: rgba(255, 255, 255, 0.12); }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0b0c10;
+    }
+
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1f2430;
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .header-inner { padding: 14px 16px; }
+      main { padding: 18px 16px 48px; }
+      .grid { grid-template-columns: 1fr; }
+      .controls { justify-content: stretch; }
+      .search-box { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="#">
+        <div class="brand-icon">RW</div>
+        <div>
+          <h1>Ricing Wallpapers</h1>
+          <p>Curated Static &amp; Live wallpapers for Linux setups</p>
+        </div>
+      </a>
+
+      <div class="controls">
+        <div class="tabs" role="tablist" aria-label="Wallpaper category">
+          <button class="tab-btn active" data-filter="All">All <span class="tab-count" id="count-all">0</span></button>
+          <button class="tab-btn" data-filter="Static">Static <span class="tab-count" id="count-static">0</span></button>
+          <button class="tab-btn" data-filter="Live">Live <span class="tab-count" id="count-live">0</span></button>
+        </div>
+
+        <div class="search-box">
+          <input type="search" id="search" placeholder="Search wallpapers..." autocomplete="off" />
+        </div>
+
+        <select class="sort-select" id="sort" aria-label="Sort wallpapers">
+          <option value="name-asc">Name (A–Z)</option>
+          <option value="name-desc">Name (Z–A)</option>
+          <option value="size-desc">Size (Largest)</option>
+          <option value="size-asc">Size (Smallest)</option>
+          <option value="shuffle">Shuffle</option>
+        </select>
+
+        <a class="gh-link" href="https://github.com/Dev23506/Ricing-Wallpapers" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="grid" class="grid"></div>
+    <div id="status" class="status">
+      <h2>Loading wallpapers...</h2>
+      <p>Fetching your collection</p>
+    </div>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-stage" id="modal-stage">
+        <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+        <button class="modal-nav prev" id="modal-prev" aria-label="Previous">&#8249;</button>
+        <button class="modal-nav next" id="modal-next" aria-label="Next">&#8250;</button>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-info">
+          <h3 id="modal-title"></h3>
+          <div class="modal-specs" id="modal-specs"></div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn" id="modal-curl" title="Copy curl download command">Copy curl</button>
+          <a class="btn" id="modal-github" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+          <a class="btn btn-primary" id="modal-download">Download Original</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const REPO = "Dev23506/Ricing-Wallpapers";
+    const BRANCH = "main";
+
+    let allItems = [];
+    let filteredItems = [];
+    let activeCategory = "All";
+    let activeIndex = -1;
+
+    const gridEl = document.getElementById("grid");
+    const statusEl = document.getElementById("status");
+    const searchEl = document.getElementById("search");
+    const sortEl = document.getElementById("sort");
+    const modalBackdrop = document.getElementById("modal-backdrop");
+    const modalStage = document.getElementById("modal-stage");
+    const toastEl = document.getElementById("toast");
+
+    const encodePath = (p) => p.split("/").map(encodeURIComponent).join("/");
+    const rawUrl = (p) => `https://github.com/${REPO}/raw/${BRANCH}/${encodePath(p)}`;
+    const downloadUrl = (p) => `${rawUrl(p)}?download=`;
+    const blobUrl = (p) => `https://github.com/${REPO}/blob/${BRANCH}/${encodePath(p)}`;
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes) return "";
+      const units = ["B", "KB", "MB", "GB"];
+      let i = 0, n = bytes;
+      while (n >= 1024 && i < units.length - 1) { n /= 1024; i++; }
+      return `${n.toFixed(n >= 10 || i === 0 ? 0 : 1)} ${units[i]}`;
+    }
+
+    function resolutionBadge(w, h) {
+      if (!w || !h) return "";
+      if (w >= 3800) return "4K";
+      if (w >= 2500) return "2K";
+      if (w >= 1900) return "1080p";
+      return `${w}×${h}`;
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    async function loadFromManifest() {
+      const res = await fetch("./manifest.json", { cache: "no-cache" });
+      if (!res.ok) throw new Error("No manifest.json");
+      const data = await res.json();
+      return data.items || [];
+    }
+
+    // Fallback if manifest.json hasn't been built by GitHub Actions yet
+    async function loadFromGitHubAPI() {
+      const imgExts = new Set(["png", "jpg", "jpeg", "webp", "avif", "bmp"]);
+      const vidExts = new Set(["mp4", "webm", "mkv", "mov", "m4v"]);
+      const results = [];
+
+      for (const folder of ["Static", "Live"]) {
+        const res = await fetch(`https://api.github.com/repos/${REPO}/contents/${folder}?ref=${BRANCH}`);
+        if (!res.ok) continue;
+        const files = await res.json();
+        for (const f of files) {
+          if (f.type !== "file" || f.name.startsWith(".")) continue;
+          const ext = (f.name.split(".").pop() || "").toLowerCase();
+          if (!imgExts.has(ext) && !vidExts.has(ext) && ext !== "gif") continue;
+          results.push({
+            name: f.name.replace(/\.[^.]+$/, ""),
+            filename: f.name,
+            path: f.path,
+            category: folder,
+            type: vidExts.has(ext) ? "video" : "image",
+            ext,
+            thumb: vidExts.has(ext) ? null : rawUrl(f.path),
+            size: f.size || 0,
+            width: null,
+            height: null
+          });
+        }
+      }
+      return results;
+    }
+
+    function updateCounts() {
+      document.getElementById("count-all").textContent = allItems.length;
+      document.getElementById("count-static").textContent = allItems.filter((i) => i.category === "Static").length;
+      document.getElementById("count-live").textContent = allItems.filter((i) => i.category === "Live").length;
+    }
+
+    function applyFilters() {
+      const q = searchEl.value.trim().toLowerCase();
+      filteredItems = allItems.filter((item) => {
+        const catMatch = activeCategory === "All" || item.category === activeCategory;
+        const qMatch = !q || item.filename.toLowerCase().includes(q) || item.ext.includes(q);
+        return catMatch && qMatch;
+      });
+
+      const mode = sortEl.value;
+      if (mode === "name-asc") filteredItems.sort((a, b) => a.name.localeCompare(b.name));
+      else if (mode === "name-desc") filteredItems.sort((a, b) => b.name.localeCompare(a.name));
+      else if (mode === "size-desc") filteredItems.sort((a, b) => (b.size || 0) - (a.size || 0));
+      else if (mode === "size-asc") filteredItems.sort((a, b) => (a.size || 0) - (b.size || 0));
+      else if (mode === "shuffle") {
+        for (let i = filteredItems.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [filteredItems[i], filteredItems[j]] = [filteredItems[j], filteredItems[i]];
+        }
+      }
+
+      renderGrid();
+    }
+
+    function renderGrid() {
+      if (!filteredItems.length) {
+        gridEl.innerHTML = "";
+        statusEl.style.display = "block";
+        statusEl.innerHTML = "<h2>No wallpapers found</h2><p>Try a different filter or search query.</p>";
+        return;
+      }
+
+      statusEl.style.display = "none";
+      gridEl.innerHTML = filteredItems.map((item, idx) => {
+        const isLive = item.category === "Live";
+        const resLabel = resolutionBadge(item.width, item.height);
+        const mediaHtml = item.thumb
+          ? `<img src="${escapeHtml(item.thumb)}" alt="${escapeHtml(item.name)}" loading="lazy" decoding="async" />`
+          : `<video src="${escapeHtml(rawUrl(item.path))}" muted playsinline preload="metadata"></video>`;
+
+        const subParts = [item.ext.toUpperCase(), item.width && item.height ? `${item.width}×${item.height}` : "", formatBytes(item.size)].filter(Boolean);
+
+        return `
+          <article class="card" tabindex="0" data-index="${idx}">
+            ${mediaHtml}
+            <div class="card-badges">
+              ${isLive ? `<span class="badge live"><span class="live-dot"></span>LIVE</span>` : `<span></span>`}
+              ${resLabel ? `<span class="badge">${escapeHtml(resLabel)}</span>` : ""}
+            </div>
+            <div class="card-overlay">
+              <div class="card-meta">
+                <div class="card-title" title="${escapeHtml(item.filename)}">${escapeHtml(item.name)}</div>
+                <div class="card-sub">${escapeHtml(subParts.join(" · "))}</div>
+              </div>
+              <a class="quick-dl" href="${escapeHtml(downloadUrl(item.path))}" download="${escapeHtml(item.filename)}" title="Download original" onclick="event.stopPropagation()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openModal(index) {
+      if (index < 0 || index >= filteredItems.length) return;
+      activeIndex = index;
+      const item = filteredItems[index];
+
+      // Clear previous media element
+      modalStage.querySelectorAll("img, video, .fallback-note").forEach((el) => el.remove());
+
+      if (item.type === "video") {
+        const video = document.createElement("video");
+        video.src = rawUrl(item.path);
+        if (item.thumb) video.poster = item.thumb;
+        video.controls = true;
+        video.autoplay = true;
+        video.loop = true;
+        video.muted = true;
+        video.playsInline = true;
+        video.onerror = () => {
+          video.remove();
+          if (item.thumb) {
+            const img = document.createElement("img");
+            img.src = item.thumb;
+            modalStage.prepend(img);
+          }
+        };
+        modalStage.prepend(video);
+      } else {
+        const img = document.createElement("img");
+        img.src = rawUrl(item.path);
+        img.alt = item.name;
+        modalStage.prepend(img);
+      }
+
+      document.getElementById("modal-title").textContent = item.filename;
+      const specs = [
+        item.category,
+        item.ext.toUpperCase(),
+        item.width && item.height ? `${item.width} × ${item.height}` : null,
+        formatBytes(item.size)
+      ].filter(Boolean);
+      document.getElementById("modal-specs").innerHTML = specs.map((s) => `<span>${escapeHtml(s)}</span>`).join("");
+
+      const dlBtn = document.getElementById("modal-download");
+      dlBtn.href = downloadUrl(item.path);
+      dlBtn.setAttribute("download", item.filename);
+
+      document.getElementById("modal-github").href = blobUrl(item.path);
+
+      document.getElementById("modal-curl").onclick = async () => {
+        const cmd = `curl -L -o "${item.filename}" "${rawUrl(item.path)}"`;
+        await navigator.clipboard.writeText(cmd);
+        showToast("Copied curl command to clipboard");
+      };
+
+      modalBackdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+      modalStage.querySelectorAll("video").forEach((v) => { v.pause(); v.src = ""; });
+      document.body.style.overflow = "";
+      activeIndex = -1;
+    }
+
+    // Event bindings
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.filter;
+        applyFilters();
+      });
+    });
+
+    searchEl.addEventListener("input", applyFilters);
+    sortEl.addEventListener("change", applyFilters);
+
+    gridEl.addEventListener("click", (e) => {
+      const card = e.target.closest(".card");
+      if (card) openModal(Number(card.dataset.index));
+    });
+
+    gridEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        const card = e.target.closest(".card");
+        if (card) openModal(Number(card.dataset.index));
+      }
+    });
+
+    document.getElementById("modal-close").addEventListener("click", closeModal);
+    document.getElementById("modal-prev").addEventListener("click", () => {
+      openModal((activeIndex - 1 + filteredItems.length) % filteredItems.length);
+    });
+    document.getElementById("modal-next").addEventListener("click", () => {
+      openModal((activeIndex + 1) % filteredItems.length);
+    });
+
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!modalBackdrop.classList.contains("open")) return;
+      if (e.key === "Escape") closeModal();
+      if (e.key === "ArrowLeft") openModal((activeIndex - 1 + filteredItems.length) % filteredItems.length);
+      if (e.key === "ArrowRight") openModal((activeIndex + 1) % filteredItems.length);
+    });
+
+    (async () => {
+      try {
+        allItems = await loadFromManifest().catch(() => loadFromGitHubAPI());
+        updateCounts();
+        applyFilters();
+      } catch (err) {
+        statusEl.innerHTML = `<h2>Could not load wallpapers</h2><p>${escapeHtml(err.message)}</p>`;
+      }
+    })();
+  </script>
+</body>
+</html>
