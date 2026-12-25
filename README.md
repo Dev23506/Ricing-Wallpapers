@@ -8,7 +8,7 @@
 
 </div>
 
-<!-- Once your gallery is live, take a screenshot, save it as .github/preview.png, and uncomment the line below: <p align="center"> <a href="https://dev23506.github.io/Ricing-Wallpapers/"> <img src=".github/preview.png" alt="Ricing Wallpapers Gallery Preview" width="90%" /> </a> </p> -->
+<p align="center"> <a href="https://dev23506.github.io/Ricing-Wallpapers/"> <img src="preview.jpeg" alt="Ricing Wallpapers Gallery Preview" width="90%" /> </a> </p>
 
 ---
 
