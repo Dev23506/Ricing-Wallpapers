@@ -4,7 +4,7 @@
 
 **A curated collection of Static & Live wallpapers for Linux desktop ricing.**
 
-[![Browse Gallery](https://img.shields.io/badge/Browse_Interactive_Gallery-7c8cff?style=for-the-badge&logo=githubpages&logoColor=0b0c10)](https://dev23506.github.io/Ricing-Wallpapers/) [![Deploy Status](https://img.shields.io/github/actions/workflow/status/Dev23506/Ricing-Wallpapers/pages.yml?style=for-the-badge&label=Gallery%20Build&color=22c55e)](https://github.com/Dev23506/Ricing-Wallpapers/actions) [![Repo Size](https://img.shields.io/github/repo-size/Dev23506/Ricing-Wallpapers?style=for-the-badge&color=1a1d27)](https://github.com/Dev23506/Ricing-Wallpapers) [![Last Commit](https://img.shields.io/github/last-commit/Dev23506/Ricing-Wallpapers?style=for-the-badge&color=1a1d27)](https://github.com/Dev23506/Ricing-Wallpapers/commits/main) [![Stars](https://img.shields.io/github/stars/Dev23506/Ricing-Wallpapers?style=for-the-badge&color=1a1d27)](https://github.com/Dev23506/Ricing-Wallpapers/stargazers)
+[![Browse Gallery](https://img.shields.io/badge/Browse_Interactive_Gallery-7c8cff?style=for-the-badge&logo=githubpages&logoColor=0b0c10)](https://dev23506.github.io/Ricing-Wallpapers/) [![Deploy Status](https://img.shields.io/github/actions/workflow/status/Dev23506/Ricing-Wallpapers/pages.yml?style=for-the-badge&label=Gallery%20Build&color=22c55e)](https://github.com/Dev23506/Ricing-Wallpapers/actions)
 
 </div>
 
