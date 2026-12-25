@@ -1,0 +1,147 @@
+name: Build & Deploy Wallpaper Gallery
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          python3 -m pip install --quiet pillow
+
+      - name: Generate thumbnails and manifest.json
+        run: |
+          python3 - << 'EOF'
+          import hashlib, json, os, shutil, subprocess
+          from pathlib import Path
+          from PIL import Image
+
+          SITE = Path("_site")
+          THUMBS = SITE / "thumbs"
+          THUMBS.mkdir(parents=True, exist_ok=True)
+          shutil.copy("index.html", SITE / "index.html")
+
+          IMG_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".avif", ".bmp", ".tiff"}
+          VID_EXTS = {".mp4", ".webm", ".mkv", ".mov", ".m4v"}
+          ALL_EXTS = IMG_EXTS | VID_EXTS | {".gif"}
+
+          items = []
+
+          def probe_video(path):
+              try:
+                  out = subprocess.check_output([
+                      "ffprobe", "-v", "error", "-select_streams", "v:0",
+                      "-show_entries", "stream=width,height", "-of", "json", str(path)
+                  ], text=True)
+                  streams = json.loads(out).get("streams", [])
+                  if streams:
+                      return streams[0].get("width"), streams[0].get("height")
+              except Exception:
+                  pass
+              return None, None
+
+          def make_ffmpeg_thumb(src, dst):
+              for seek in (["-ss", "00:00:01"], []):
+                  res = subprocess.run([
+                      "ffmpeg", "-y", *seek, "-i", str(src),
+                      "-frames:v", "1", "-vf", "scale='min(640,iw)':-2",
+                      "-q:v", "75", str(dst)
+                  ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                  if res.returncode == 0 and dst.exists() and dst.stat().st_size > 0:
+                      return True
+              return False
+
+          for category in ("Static", "Live"):
+              root = Path(category)
+              if not root.exists():
+                  continue
+
+              for path in sorted(root.rglob("*")):
+                  if not path.is_file() or path.name.startswith("."):
+                      continue
+                  ext = path.suffix.lower()
+                  if ext not in ALL_EXTS:
+                      continue
+
+                  rel_path = path.as_posix()
+                  thumb_name = hashlib.sha1(rel_path.encode()).hexdigest()[:14] + ".webp"
+                  thumb_path = THUMBS / thumb_name
+                  is_video = ext in VID_EXTS
+
+                  width, height = None, None
+                  thumb_ok = False
+
+                  if is_video:
+                      width, height = probe_video(path)
+                      thumb_ok = make_ffmpeg_thumb(path, thumb_path)
+                  else:
+                      try:
+                          with Image.open(path) as img:
+                              width, height = img.size
+                              img.seek(0)
+                              frame = img.convert("RGB")
+                              frame.thumbnail((640, 640), Image.Resampling.LANCZOS)
+                              frame.save(thumb_path, "WEBP", quality=82, method=4)
+                              thumb_ok = True
+                      except Exception:
+                          thumb_ok = make_ffmpeg_thumb(path, thumb_path)
+
+                  items.append({
+                      "name": path.stem,
+                      "filename": path.name,
+                      "path": rel_path,
+                      "category": category,
+                      "type": "video" if is_video else "image",
+                      "ext": ext.lstrip("."),
+                      "thumb": f"thumbs/{thumb_name}" if thumb_ok else None,
+                      "width": width,
+                      "height": height,
+                      "size": path.stat().st_size,
+                  })
+
+          manifest = {
+              "repo": "Dev23506/Ricing-Wallpapers",
+              "branch": "main",
+              "count": len(items),
+              "items": items,
+          }
+
+          (SITE / "manifest.json").write_text(json.dumps(manifest, indent=2))
+          print(f"Built gallery manifest with {len(items)} wallpapers.")
+          EOF
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
